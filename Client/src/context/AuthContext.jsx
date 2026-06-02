@@ -19,7 +19,7 @@ export const AuthProvider = ({ children }) => {
   };
   const fetchProducts = useCallback(async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/products");
+      const res = await axios.get("https://mern-ecommerce-api-1.vercel.app/api/products");
       setProduct(res.data);
     } catch (err) {
       console.error("Fetch Error:", err.response || err.message || err);

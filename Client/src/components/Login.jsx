@@ -7,6 +7,7 @@ import { AuthContext } from '../context/AuthContext'
 function Login() {
   const [username, setUsername] = useState()
   const [password, setPassword] = useState()
+  axios.defaults.withCredentials = true;
   const navigate = useNavigate()
   const { login } = useContext(AuthContext)
   const handleSubmit = async (e) => {
@@ -14,7 +15,7 @@ function Login() {
     e.preventDefault();
     try {
       const res = await axios.post(
-        "http://localhost:5000/auth/login",
+        "https://mern-ecommerce-api-1.vercel.app/auth/login",
         { username, password }
       );
 
