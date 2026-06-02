@@ -14,7 +14,7 @@ function Register() {
     e.preventDefault();
     try {
       const res = await axios.post(
-        "https://mern-ecommerce-api-1.vercel.app/register",
+        "https://mern-ecommerce-api-1.vercel.app/auth/register",
         {
           username,
           password
