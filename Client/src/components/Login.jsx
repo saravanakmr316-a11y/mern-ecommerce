@@ -14,7 +14,7 @@ function Login() {
     e.preventDefault();
     try {
       const res = await axios.post(
-        "http://localhost:5000/auth/login",
+        "https://mern-ecommerce-api-1.vercel.app/auth/login",
         { username, password }
       );
 
