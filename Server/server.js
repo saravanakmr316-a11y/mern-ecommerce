@@ -12,9 +12,10 @@ const JWT_SECRET = "mySuperSecretKey123";
 
 app.use(cors(
   {
-    origin: ["https://mern-ecommerce-kohl-omega.vercel.app"],
-    methods: ["POSTS","GET"],
-    credentials: true
+  origin: 'https://mern-ecommerce-kohl-omega.vercel.app',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
   }
 ));
 app.use(express.json());
@@ -23,7 +24,9 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/products", productRoutes);
 app.use("/auth", authRoutes);
-mongoose.connect("mongodb://saravanakmr316_db_user:QangDijKBeFIYMxs@ac-p1q4eam-shard-00-00.5kg0929.mongodb.net:27017,ac-p1q4eam-shard-00-01.5kg0929.mongodb.net:27017,ac-p1q4eam-shard-00-02.5kg0929.mongodb.net:27017/users?ssl=true&replicaSet=atlas-10m51e-shard-0&authSource=admin&appName=Ecommerce")
+mongoose.connect("mongodb://saravanakmr316_db_user:QangDijKBeFIYMxs@ac-p1q4eam-shard-00-00.5kg0929.mongodb.net:27017,ac-p1q4eam-shard-00-01.5kg0929.mongodb.net:27017,ac-p1q4eam-shard-00-02.5kg0929.mongodb.net:27017/users?ssl=true&replicaSet=atlas-10m51e-shard-0&authSource=admin&appName=Ecommerce",
+                {useNewUrlParser: true,
+                  useUnifiedTopology: true})
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.error("MongoDB connection error:", err));
 
