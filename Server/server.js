@@ -10,14 +10,20 @@ const PORT = 5000;
 const JWT_SECRET = "mySuperSecretKey123"; 
 // app.set("JWT_SECRET", JWT_SECRET);
 
-app.use(cors());
+app.use(cors(
+  {
+    origin: ["https://mern-ecommerce-kohl-omega.vercel.app/"],
+    methods: ["POSTS","GET"],
+    credentials: true
+  }
+));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
 app.use("/api/products", productRoutes);
 app.use("/auth", authRoutes);
-mongoose.connect("mongodb://127.0.0.1:27017/products_DB")
+mongoose.connect("mongodb+srv://saravanakmr316_db_user:QangDijKBeFIYMxs@ecommerce.5kg0929.mongodb.net/Ecommerce?appName=Ecommerce")
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.error("MongoDB connection error:", err));
 
