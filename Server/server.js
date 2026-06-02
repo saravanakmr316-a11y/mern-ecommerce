@@ -1,0 +1,64 @@
+const jwt = require("jsonwebtoken");
+const express = require("express");
+const cors = require("cors");
+const mongoose = require("mongoose"); 
+const authRoutes = require('./routes/authRoutes');
+const productRoutes = require("./routes/productRoutes");
+
+const app = express();
+const PORT = 5000;
+const JWT_SECRET = "mySuperSecretKey123"; 
+// app.set("JWT_SECRET", JWT_SECRET);
+
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+
+app.use("/api/products", productRoutes);
+app.use("/auth", authRoutes);
+mongoose.connect("mongodb://127.0.0.1:27017/products_DB")
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.error("MongoDB connection error:", err));
+
+
+
+const HARDCODED_USERNAME = "admin";
+const HARDCODED_PASSWORD = "1234";
+
+app.post("/admin/login", (req, res) => {
+  const { username, password } = req.body;
+
+  if (!username || !password) {
+    return res.status(400).json({ message: "Required username and password" });
+  }
+
+  if (
+    username.toLowerCase() === HARDCODED_USERNAME &&
+    password === HARDCODED_PASSWORD
+  ) {
+    const token = jwt.sign(
+      { username: HARDCODED_USERNAME, role: "admin" },
+      process.env.JWT_SECRET || "mySuperSecretKey123",
+      { expiresIn: "1h" }
+    );
+
+    return res.json({
+      success: true,
+      message: "Login successful",
+      token,
+      username: HARDCODED_USERNAME,
+      role: "admin"
+    });
+  }
+
+  return res.status(401).json({
+    success: false,
+    message: "Invalid username or password"
+  });
+});
+app.get("/", (req, res) => {
+  res.send("Server is running!");
+});
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
