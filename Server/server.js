@@ -23,7 +23,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/products", productRoutes);
 app.use("/auth", authRoutes);
-mongoose.connect("mongodb+srv://saravanakmr316_db_user:QangDijKBeFIYMxs@ecommerce.5kg0929.mongodb.net/Ecommerce?appName=Ecommerce")
+mongoose.connect("mongodb://saravanakmr316_db_user:QangDijKBeFIYMxs@ac-p1q4eam-shard-00-00.5kg0929.mongodb.net:27017,ac-p1q4eam-shard-00-01.5kg0929.mongodb.net:27017,ac-p1q4eam-shard-00-02.5kg0929.mongodb.net:27017/users?ssl=true&replicaSet=atlas-10m51e-shard-0&authSource=admin&appName=Ecommerce")
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.error("MongoDB connection error:", err));
 
