@@ -12,7 +12,7 @@ const JWT_SECRET = "mySuperSecretKey123";
 
 app.use(cors(
   {
-    origin: ["https://mern-ecommerce-kohl-omega.vercel.app/"],
+    origin: ["https://mern-ecommerce-kohl-omega.vercel.app"],
     methods: ["POSTS","GET"],
     credentials: true
   }
