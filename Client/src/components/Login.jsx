@@ -7,6 +7,7 @@ import { AuthContext } from '../context/AuthContext'
 function Login() {
   const [username, setUsername] = useState()
   const [password, setPassword] = useState()
+  axios.defaults.withCredentials = true;
   const navigate = useNavigate()
   const { login } = useContext(AuthContext)
   const handleSubmit = async (e) => {
