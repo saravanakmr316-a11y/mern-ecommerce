@@ -14,7 +14,7 @@ function Products() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get(`https://mern-ecommerce-api-vert.vercel.app/api/products?search=${searchQuery}`);
+        const res = await axios.get(`https://mern-ecommerce-api-1.vercel.app/api/products?search=${searchQuery}`);
         setProducts(res.data);
       } catch (err) {
         console.error(err);
