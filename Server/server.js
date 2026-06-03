@@ -52,21 +52,6 @@ connectDB();
 app.use("/auth", authRoutes);
 app.use("/api/products", productRoutes);
 
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: "Route not found"
-  });
-});
-
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({
-    success: false,
-    message: err.message
-  });
-});
-
 app.post("/admin/login", (req, res) => {
   const { username, password } = req.body;
 
@@ -98,6 +83,22 @@ app.post("/admin/login", (req, res) => {
     message: "Invalid username or password"
   });
 });
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "Route not found"
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({
+    success: false,
+    message: err.message
+  });
+});
+
 
 // Local development only
 if (process.env.NODE_ENV !== "production") {
