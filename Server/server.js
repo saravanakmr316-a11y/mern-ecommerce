@@ -9,6 +9,9 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = "mySuperSecretKey123";
 
+const HARDCODED_USERNAME = "admin";
+const HARDCODED_PASSWORD = "1234";
+
 // CORS
 const corsOptions = {
   origin: ["https://mern-ecommerce-kohl-omega.vercel.app"],
@@ -61,6 +64,38 @@ app.use((err, req, res, next) => {
   res.status(500).json({
     success: false,
     message: err.message
+  });
+});
+
+app.post("/admin/login", (req, res) => {
+  const { username, password } = req.body;
+
+  if (!username || !password) {
+    return res.status(400).json({ message: "Required username and password" });
+  }
+
+  if (
+    username.toLowerCase() === HARDCODED_USERNAME &&
+    password === HARDCODED_PASSWORD
+  ) {
+    const token = jwt.sign(
+      { username: HARDCODED_USERNAME, role: "admin" },
+      process.env.JWT_SECRET || "mySuperSecretKey123",
+      { expiresIn: "1h" }
+    );
+
+    return res.json({
+      success: true,
+      message: "Login successful",
+      token,
+      username: HARDCODED_USERNAME,
+      role: "admin"
+    });
+  }
+
+  return res.status(401).json({
+    success: false,
+    message: "Invalid username or password"
   });
 });
 
