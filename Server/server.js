@@ -36,7 +36,7 @@ app.get("/", (req, res) => {
 const connectDB = async () => {
   try {
     await mongoose.connect(
-      "mongodb+srv://saravanakmr316_db_user:QangDijKBeFIYMxs@ecommerce.5kg0929.mongodb.net/?appName=Ecommerce"
+      "mongodb+srv://saravanakmr316_db_user:QangDijKBeFIYMxs@ecommerce.5kg0929.mongodb.net/products_DB?retryWrites=true&w=majority&appName=Ecommerce"
     );
 
     console.log("✅ MongoDB connected successfully");

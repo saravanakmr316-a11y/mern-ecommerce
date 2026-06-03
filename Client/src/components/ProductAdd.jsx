@@ -55,7 +55,7 @@ const ProductAdd = () => {
       data.append("image", formData.image);
 
       const response = await axios.post(
-        "https://mern-ecommerce-api-vert.vercel.app/api/products",
+        "https://mern-ecommerce-api-1.vercel.app/api/products",
         data
       );
 
